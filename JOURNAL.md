@@ -59,3 +59,9 @@
 - Served `dist` from a plain static server and verified all five routes: correct titles, every image loads, console clean; screenshots in `docs/screens/2026-11-25-launch/`
 - `DEPLOY.md` records the free-host settings, pre-launch gate and the facts to disclose; publishing still waits on the owner gate
 - `npm test` 17/17, typecheck clean, lint clean, static export clean
+
+### Iteration 8 — brand marks
+
+- Replaced the default Expo icon, splash mark, favicon and Android adaptive layers with an original FI monogram in the app's paper and green palette
+- Splash and Android background colours changed from Expo blue to the app's paper tone
+- Verified — icon inspected visually, `expo doctor` 20/20 pass, static rebuild clean, all seven HTTP paths return 200
