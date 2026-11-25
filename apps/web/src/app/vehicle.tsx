@@ -5,6 +5,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MODELS } from '@/data/catalog';
 import { UI } from '@/constants/ui';
+import type { Metadata } from 'expo-router/server';
+
+export function generateMetadata(): Metadata {
+  return { title: 'Choose a car — Fitment index', description: 'Five exact cars, US and EU rules.' };
+}
 
 type Region = 'us' | 'eu';
 const RULES: Record<Region, string> = {

@@ -50,3 +50,12 @@
 - Parsing covers Commons URLs with parentheses; 13 of 13 credits extracted, zero skipped rows
 - Verified in Chrome — `/about` renders 17 outbound links, console clean
 - `npm test` 17/17 pass, typecheck clean, lint clean
+
+### Iteration 7 — static build, ready to host
+
+- Web output switched from `server` to `static`; `npm run build:web` exports 7 HTML routes and all 13 bundled photos into `apps/web/dist`
+- Per-route `generateMetadata()` puts real `<title>` tags in the exported HTML; `Stack.Title` alone did not
+- Pitch copy rewritten to describe the build that exists — no claimed live prices, no claimed NHTSA call in the web surface
+- Served `dist` from a plain static server and verified all five routes: correct titles, every image loads, console clean; screenshots in `docs/screens/2026-11-25-launch/`
+- `DEPLOY.md` records the free-host settings, pre-launch gate and the facts to disclose; publishing still waits on the owner gate
+- `npm test` 17/17, typecheck clean, lint clean, static export clean

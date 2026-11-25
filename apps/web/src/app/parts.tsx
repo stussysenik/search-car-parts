@@ -4,6 +4,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MODELS, PART_IMAGES, modelByKey } from '@/data/catalog';
 import { UI } from '@/constants/ui';
+import type { Metadata } from 'expo-router/server';
+
+export function generateMetadata(): Metadata {
+  return { title: 'Factory parts — Fitment index', description: 'OEM numbers by car, with fitment status.' };
+}
 
 export default function PartsScreen() {
   const { model, region } = useLocalSearchParams<{ model?: string; region?: string }>();

@@ -3,6 +3,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { CREDITS } from '@/data/credits';
 import { UI } from '@/constants/ui';
+import type { Metadata } from 'expo-router/server';
+
+export function generateMetadata(): Metadata {
+  return { title: 'Sources and credits — Fitment index', description: 'Data sources, privacy, terms and photo credits.' };
+}
 
 const SOURCES = [
   { name: 'NHTSA vPIC', use: 'vehicle identity, free and keyless', url: 'https://vpic.nhtsa.dot.gov/' },

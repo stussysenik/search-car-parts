@@ -4,6 +4,14 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MODELS } from '@/data/catalog';
 import { UI } from '@/constants/ui';
+import type { Metadata } from 'expo-router/server';
+
+export function generateMetadata(): Metadata {
+  return {
+    title: 'Fitment index — factory parts by car',
+    description: 'Enter a car, get its factory part numbers, then find them at US or EU sellers.',
+  };
+}
 
 export default function PitchScreen() {
   const router = useRouter();
@@ -12,17 +20,17 @@ export default function PitchScreen() {
       <Text style={styles.kicker}>FITMENT INDEX · 01 / 04</Text>
       <Text style={styles.title}>One car. Every factory part. Every seller.</Text>
       <Text style={styles.lede}>
-        Enter the exact configuration. Get the factory part list, then the cheapest landed
-        offers near you. US and EU rules switch with one tap.
+        Enter the exact configuration. Get the factory part list, then open each OEM number
+        at a US or EU seller. No account, no card.
       </Text>
 
       <Image source={MODELS[0].photo} style={styles.hero} contentFit="cover" />
-      <Text style={styles.caption}>2019 Toyota Corolla · CC BY-SA 4.0 · credits in assets/cars/CREDITS.md</Text>
+      <Text style={styles.caption}>2019 Toyota Corolla · CC BY-SA 4.0 · credits on the about page</Text>
 
       <View style={styles.rows}>
-        <View style={styles.row}><Text style={styles.num}>01</Text><Text style={styles.rowText}>NHTSA vPIC decodes the actual car</Text></View>
+        <View style={styles.row}><Text style={styles.num}>01</Text><Text style={styles.rowText}>Five exact cars, region rules on one switch</Text></View>
         <View style={styles.row}><Text style={styles.num}>02</Text><Text style={styles.rowText}>One OEM number travels across sellers and regions</Text></View>
-        <View style={styles.row}><Text style={styles.num}>03</Text><Text style={styles.rowText}>Three free searches, then alpha access or credits</Text></View>
+        <View style={styles.row}><Text style={styles.num}>03</Text><Text style={styles.rowText}>No invented prices — verified numbers are marked</Text></View>
       </View>
 
       <Pressable style={styles.button} onPress={() => router.push('/vehicle')} testID="start">

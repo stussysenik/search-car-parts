@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "npm run dev:web",
     "dev:web": "npm --prefix apps/web run web",
+    "build:web": "npm --prefix apps/web run build",
     "part-images": "node packages/cli/src/index.js part-images",
     "gather": "node packages/cli/src/index.js gather",
     "search": "node packages/cli/src/index.js search",

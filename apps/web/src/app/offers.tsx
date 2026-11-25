@@ -5,6 +5,11 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { MODELS, PART_IMAGES, modelByKey } from '@/data/catalog';
 import { buyLinks } from '@/data/buy-links';
 import { UI } from '@/constants/ui';
+import type { Metadata } from 'expo-router/server';
+
+export function generateMetadata(): Metadata {
+  return { title: 'Find this part — Fitment index', description: 'Open the exact OEM number at a marketplace.' };
+}
 
 export default function OffersScreen() {
   const { model, part, region } = useLocalSearchParams<{
