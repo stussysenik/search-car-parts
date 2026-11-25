@@ -24,3 +24,13 @@
 - Source facts from owner brief; part numbers and prices marked as fixtures pending fitment source
 - Generated car photos declined after image credits failed — $0 constraint, SVG silhouettes instead
 - Commit 1 `06646bf mock(pitch): ship five screens`; iteration 3 lands as commit 2
+
+### Iteration 4 — cache pipeline and Expo web app
+
+- Cache-first pipeline added in `packages/core/` — content-addressed assets by SHA-256, query key by vehicle + OEM part + region, stale-while-revalidate queue, one job per query
+- Image relevance scores make, model, generation and year in Commons titles; open licences only; asset family key collapses the same photo at two resolutions
+- Proof — second Corolla query reused both photos with `fromCache: true`, assets stayed at 2, refs went 2 to 4, 260155 bytes saved, source fetches rose by 2 instead of 3
+- Real CC photos added — five cars and eight part types, credited in `apps/web/assets/{cars,parts}/CREDITS.md`; no generated images, no image credit spend
+- Expo SDK 58 app scaffolded in `apps/web/` with four routes — pitch, vehicle, parts, offers; real hero and part photography; no prices without credentials
+- Gates — `npm test` 7/7, typecheck clean, lint clean, Chrome console clean across all four routes; screenshots in `docs/screens/2026-11-25-expo-web/`
+- A parallel workstream added `packages/core/src/styles/eras.js` and a `styles:emit` CLI command; committed with its files intact

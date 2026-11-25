@@ -12,10 +12,14 @@
   --line:#e2e3de; --line-strong:#c9cbc4; --accent:#2f6b57; --accent-bg:#eaf2ed;
   --soft:#f3f4f0; --warn:#8a5a2b; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --on-fill:#fff; --display:var(--sans); --body-size:13px; --head-size:16px;
+  --tracking:-.02em; --case:none; --row:24px; --gutter:14px; --pad:8px;
+  --radius:3px; --border-w:1px; --shadow:none; --cursor:default;
+  --dur:160ms; --ease:ease; --texture:none; --texture-size:auto; --texture-op:0;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.45 var(--sans);overflow:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--body-size)/1.45 var(--sans);overflow:hidden;cursor:var(--cursor)}
 button{font:inherit;color:inherit}
 svg{display:block}
 .icon{width:14px;height:14px;flex:none}
@@ -23,7 +27,7 @@ svg{display:block}
 
 .app{display:grid;grid-template-rows:44px 1fr;height:100vh}
 .topbar{display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface)}
-.brand{font-weight:600;letter-spacing:-.01em;font-size:14px}
+.brand{font-weight:600;letter-spacing:var(--tracking);font-size:var(--head-size);font-family:var(--display);text-transform:var(--case)}
 .tag{border:1px solid var(--line-strong);border-radius:3px;padding:1px 6px;font-size:10px;color:var(--muted)}
 .spacer{flex:1}
 .topmeta{font:11px var(--mono);color:var(--muted)}
@@ -31,7 +35,7 @@ svg{display:block}
 .tbtn:hover{border-color:var(--accent);color:var(--accent)}
 .tbtn[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
 .switch{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden}
-.rbtn{display:flex;align-items:center;gap:5px;background:#fff;border:0;border-right:1px solid var(--line-strong);padding:4px 11px;font:11px var(--mono);cursor:pointer}
+.rbtn{display:flex;align-items:center;gap:5px;background:var(--surface);border:0;border-right:var(--border-w) solid var(--line-strong);padding:4px 11px;font:11px var(--mono);cursor:pointer}
 .rbtn:last-child{border-right:0}
 .rbtn.on{background:var(--accent);color:#fff}
 .rbtn:not(.on){color:var(--muted)}
@@ -48,14 +52,14 @@ svg{display:block}
 .nav-s{display:block;font-size:10px;color:var(--muted);padding-left:24px;margin-top:1px}
 
 .stage{min-width:0;display:flex;flex-direction:column;padding:14px;overflow:auto}
-.shell{flex:1;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.shell{flex:1;border:var(--border-w) solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface);min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .chrome{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--soft)}
 .dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--line-strong)}
 .url{font:11px var(--mono);color:var(--muted);margin-left:8px}
-.screen{display:none;padding:18px 22px 24px;overflow:auto}
+.screen{display:none;padding:calc(var(--gutter) + 4px) calc(var(--gutter) + 8px) calc(var(--gutter) + 10px);overflow:auto}
 .screen[data-active="true"]{display:block}
 .screenhead{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.screenhead h1{font-size:16px;letter-spacing:-.02em;margin:0;font-weight:600}
+.screenhead h1{font-size:var(--head-size);font-family:var(--display);letter-spacing:var(--tracking);text-transform:var(--case);margin:0;font-weight:600}
 .screenhead .kicker{font:10px var(--mono);color:var(--accent)}
 .screenhead .note{font-size:11px;color:var(--muted);margin-left:auto}
 
@@ -67,7 +71,7 @@ body.inspect .zone::after{content:attr(data-n);position:absolute;top:-7px;right:
 
 /* service lockups — original monogram marks, not copied artwork */
 .svc{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);white-space:nowrap}
-.mark{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font:9px var(--mono);border:1px solid var(--line-strong);background:#fff;color:var(--ink);flex:none}
+.mark{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font:9px var(--mono);border:var(--border-w) solid var(--line-strong);background:var(--surface);color:var(--ink);flex:none}
 .mark.nhtsa{border-radius:2px 2px 8px 8px;background:var(--ink);color:#fff}
 .mark.ebay{border-radius:3px;border-color:var(--accent);color:var(--accent);font-weight:700}
 .mark.osm{border-radius:50%;background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
@@ -89,7 +93,7 @@ body.inspect .zone::after{content:attr(data-n);position:absolute;top:-7px;right:
 
 .formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end;border-top:1px solid var(--line);padding-top:14px}
 .field label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
-.field input{width:100%;height:30px;border:1px solid var(--line-strong);border-radius:3px;padding:0 8px;font:12px var(--sans);background:#fff}
+.field input{width:100%;height:30px;border:var(--border-w) solid var(--line-strong);border-radius:var(--radius);padding:0 8px;font:12px var(--sans);background:var(--surface)}
 .field input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
 .go{height:30px;padding:0 14px;background:var(--accent);color:#fff;border:0;border-radius:3px;cursor:pointer;font-size:12px}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:1px solid var(--line);border-radius:3px}
@@ -126,10 +130,10 @@ tr:last-child td{border-bottom:0}
 .regions{display:flex;gap:6px;margin-top:12px;align-items:center}
 .chip{border:1px solid var(--line-strong);border-radius:3px;padding:3px 9px;font-size:11px}
 .models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
-.model{border:1px solid var(--line);border-radius:3px;padding:8px;background:#fff;cursor:pointer;text-align:left}
+.model{border:var(--border-w) solid var(--line);border-radius:var(--radius);padding:var(--pad);background:var(--surface);cursor:pointer;text-align:left}
 .model:hover{border-color:var(--line-strong)}
 .model.on{border-color:var(--accent);background:var(--accent-bg)}
-.carthumb{width:100%;height:62px;color:var(--ink);background:#faf9f6;border:1px solid var(--line);padding:4px}
+.carthumb{width:100%;height:62px;object-fit:cover;object-position:center;background:#faf9f6;border:1px solid var(--line);display:block}
 .model b{display:block;font-size:11px;margin-top:6px}
 .model small{display:block;color:var(--muted);font-size:9px;line-height:1.35;margin-top:1px}
 .fixture{font:9px var(--mono);color:var(--warn)}
@@ -199,11 +203,6 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
 <body class="inspect region-us">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-car" viewBox="0 0 320 100"><path d="M12 68H40L58 44L94 28H182L216 42L262 50L288 60L304 68V76H12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M98 46H180L204 58H98Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="78" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="240" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-corolla" viewBox="0 0 320 100"><path d="M10 70H38L58 47L96 32H188L222 45L268 52L294 62L308 70V78H10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M100 49H184L208 60H100Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="78" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="242" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-golf" viewBox="0 0 320 100"><path d="M10 70H34L54 44L96 30H204L246 46L284 55L306 68V78H10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M100 47H198L226 59H100Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="80" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="246" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-octavia" viewBox="0 0 320 100"><path d="M8 70H36L56 46L96 31H190L230 42L276 54L306 70V78H8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M100 48H186L216 60H100Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="78" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="244" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-f150" viewBox="0 0 320 100"><path d="M8 70H32L52 44L112 30H150L166 46H232L246 55H300L312 64V78H8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M114 47H148L160 58H114Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M236 56V78" stroke="currentColor"/><circle cx="82" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="260" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-civic" viewBox="0 0 320 100"><path d="M10 72H36L60 51L104 38H186L220 49L266 57L296 66L310 72V80H10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M108 53H182L206 63H108Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="80" cy="80" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="244" cy="80" r="11" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor"/></symbol>
   <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor"/><path d="M3 9h4M17 9h4M3 15h4M17 15h4" stroke="currentColor"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1" fill="none" stroke="currentColor"/><path d="M6 9h12M6 15h12M9 3v18M15 3v18" stroke="currentColor"/></symbol>
@@ -394,16 +393,16 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
             </div>
           </div>
           <div class="zone" data-n="5" data-role="Exact model shortlist"
-               data-contents="Five high-availability models with generation, region strength and an original silhouette for each."
+               data-contents="Five high-availability models with generation, region strength and a real CC-licensed photo for each."
                data-invariant="Model selection changes the part list, offer identity and whole-car total — not just a label.">
             <div class="models" id="modelList">
-              <button class="model on" data-model="corolla"><svg class="carthumb"><use href="#i-corolla"/></svg><b>Toyota Corolla</b><small>E210 · 2019 LE 1.8L<br>50M+ units · global</small></button>
-              <button class="model" data-model="golf"><svg class="carthumb"><use href="#i-golf"/></svg><b>Volkswagen Golf</b><small>Mk7 · 2017 1.4 TSI<br>Europe top spot</small></button>
-              <button class="model" data-model="octavia"><svg class="carthumb"><use href="#i-octavia"/></svg><b>Škoda Octavia</b><small>Mk3 · 2018 1.5 TSI<br>MQB shared parts</small></button>
-              <button class="model" data-model="f150"><svg class="carthumb"><use href="#i-f150"/></svg><b>Ford F-150</b><small>XLT · 2018 3.5L<br>North America volume</small></button>
-              <button class="model" data-model="civic"><svg class="carthumb"><use href="#i-civic"/></svg><b>Honda Civic</b><small>FC · 2019 LX 2.0L<br>deep NA aftermarket</small></button>
+              <button class="model on" data-model="corolla"><img class="carthumb" src="assets/toyota-corolla.jpg" alt="2019 Toyota Corolla"><b>Toyota Corolla</b><small>E210 · 2019 LE 1.8L<br>50M+ units · global</small></button>
+              <button class="model" data-model="golf"><img class="carthumb" src="assets/volkswagen-golf.jpg" alt="2017 Volkswagen Golf"><b>Volkswagen Golf</b><small>Mk7 · 2017 1.4 TSI<br>Europe top spot</small></button>
+              <button class="model" data-model="octavia"><img class="carthumb" src="assets/skoda-octavia.jpg" alt="2018 Škoda Octavia"><b>Škoda Octavia</b><small>Mk3 · 2018 1.5 TSI<br>MQB shared parts</small></button>
+              <button class="model" data-model="f150"><img class="carthumb" src="assets/ford-f-150.jpg" alt="2018 Ford F-150"><b>Ford F-150</b><small>XLT · 2018 3.5L<br>North America volume</small></button>
+              <button class="model" data-model="civic"><img class="carthumb" src="assets/honda-civic.jpg" alt="2019 Honda Civic"><b>Honda Civic</b><small>FC · 2019 LX 2.0L<br>deep NA aftermarket</small></button>
             </div>
-            <div class="smallcap" style="margin-top:8px">Silhouettes are original drawings · fleet and platform notes from the owner brief · part numbers are fixtures pending fitment source</div>
+            <div class="smallcap" style="margin-top:8px">Real CC BY-SA 4.0 photos, credited in assets/CREDITS.md · fleet notes from the owner brief · OEM numbers sourced, prices pending seller API</div>
           </div>
         </section>
 

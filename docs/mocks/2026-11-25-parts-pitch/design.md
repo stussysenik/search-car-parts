@@ -84,15 +84,16 @@ rows, and totals that change with the selected model.
 - Five exact models from the owner brief — Toyota Corolla (50M+ units, widest
   global fleet), Volkswagen Golf (Europe top spot), Škoda Octavia (MQB shared
   parts), Ford F-150 and Honda Civic (North America volume and aftermarket)
-- Each model has a generation/trim line, region-strength note, original SVG
-  silhouette, nine OEM part rows, offer identity and a whole-car total
+- Each model has a generation/trim line, region-strength note, a real CC photo,
+  nine OEM part rows, offer identity and a whole-car total
 - Selecting a model rewrites the part table, offer line and comparison numbers
   — it is not a label change
-- Part numbers and prices are fixtures pending a licensed fitment source; the
-  mock says so on the screen. Fleet and platform notes come from the brief.
-- Generated photos were attempted and failed on insufficient OpenCode image
-  credits. The $0 constraint rules out topping up, so the cards use original
-  SVG silhouettes instead. No external image requests.
+- Fleet and platform notes come from the brief. Two OEM numbers link to public
+  OEM catalogues; the rest are unverified seeds. Prices stay unset until a
+  seller API answers, so the mock says "pending seller API" on the screen.
+- Generated photos failed on insufficient image credits. The $0 path is real
+  Wikimedia Commons photos under CC BY-SA, credited in `assets/CREDITS.md`.
+  The same fetch pipeline feeds the Expo app in `apps/web/`.
 
 ## Not done here
 

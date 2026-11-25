@@ -1,0 +1,20 @@
+{
+  "name": "fitment-index",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm --prefix apps/web run web",
+    "part-images": "node packages/cli/src/index.js part-images",
+    "gather": "node packages/cli/src/index.js gather",
+    "search": "node packages/cli/src/index.js search",
+    "drain": "node packages/cli/src/index.js drain",
+    "stats": "node packages/cli/src/index.js stats",
+    "assets": "node packages/cli/src/index.js assets",
+    "seed-images": "node packages/cli/src/index.js seed-images",
+    "styles:emit": "node packages/cli/src/index.js styles:emit",
+    "test": "node --test tests/*.test.js"
+  }
+}
