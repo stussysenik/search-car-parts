@@ -29,8 +29,9 @@ export const seed = {
 
 // Part-type photography: real components, not model-specific catalogue art.
 export const partCatalog = [
-  { key: 'brake-pad', name: 'Disc brake pad set', query: 'brake pad',
-    prefer: ['disc brake pads', 'brake pad'], reject: ['shimano', 'v-brake', 'cantilever'] },
+  { key: 'brake-pad', name: 'Disc brake pad set', query: 'brake pad set',
+    prefer: ['performance disk brake pads', 'disc brake pads'],
+    reject: ['shimano', 'v-brake', 'cantilever', 'brake pad.jpg'] },
   { key: 'brake-rotor', name: 'Brake disc rotor', query: 'car brake disc',
     prefer: ['brake discs', 'disc brake car'], reject: ['shimano', 'bike', 'magura'] },
   { key: 'oil-filter', name: 'Oil filter', query: 'oil filter',

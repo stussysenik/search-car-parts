@@ -25,7 +25,7 @@ export type Part = {
   name: string;
   fit: string;
   verified: boolean;
-  source?: string;
+  source?: `https://${string}`;
 };
 
 export type Model = {
@@ -40,7 +40,7 @@ export type Model = {
   parts: Part[];
 };
 
-const part = (key: string, oem: string, name: string, fit: string, verified = false, source?: string): Part =>
+const part = (key: string, oem: string, name: string, fit: string, verified = false, source?: `https://${string}`): Part =>
   ({ key, oem, name, fit, verified, source });
 
 export const MODELS: Model[] = [

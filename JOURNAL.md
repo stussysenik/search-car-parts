@@ -34,3 +34,11 @@
 - Expo SDK 58 app scaffolded in `apps/web/` with four routes — pitch, vehicle, parts, offers; real hero and part photography; no prices without credentials
 - Gates — `npm test` 7/7, typecheck clean, lint clean, Chrome console clean across all four routes; screenshots in `docs/screens/2026-11-25-expo-web/`
 - A parallel workstream added `packages/core/src/styles/eras.js` and a `styles:emit` CLI command; committed with its files intact
+
+### Iteration 5 — actionable links, no invented prices
+
+- Offers screen replaced the dead-end gap with real outbound links — the OEM number goes to eBay US/Amazon US or eBay DE/UK; price, stock and VAT stay at the seller
+- Links are plain anchors from `expo-router` `Link`, so they work on web and native without a new dependency
+- Verified in Chrome — US Corolla shows three correct hrefs including the Toyota catalogue link; EU Golf shows only the two eBay links; console clean
+- Replaced a motorcycle brake-pad photo with a CC BY-SA 3.0 automotive pad set — all eight part photos reviewed as a montage
+- `npm test` 15/15 pass, typecheck clean, lint clean

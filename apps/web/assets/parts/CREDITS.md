@@ -1,6 +1,6 @@
 # Part image credits
 
-- `brake-pad.jpg` — CC BY-SA 3.0 by A7N8X — [source](https://commons.wikimedia.org/wiki/File:Brake_pad.jpg)
+- `brake-pad.jpg` — CC BY-SA 3.0 by Treemonster86 — [source](https://commons.wikimedia.org/wiki/File:Performance_Disk_Brake_Pads.jpg)
 - `brake-rotor.jpg` — CC BY 2.5 by Gordonjcp — [source](https://commons.wikimedia.org/wiki/File:Brake_Discs.jpg)
 - `oil-filter.jpg` — Public domain by Harrikkamies — [source](https://commons.wikimedia.org/wiki/File:Engine_oil_filter_cutaway.JPG)
 - `air-filter.jpg` — CC BY-SA 4.0 by UnifiedFunctionality — [source](https://commons.wikimedia.org/wiki/File:A_dirty_cabin_filter.jpg)
