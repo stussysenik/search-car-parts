@@ -125,6 +125,14 @@ tr:last-child td{border-bottom:0}
 .kv dd{margin:0;font-family:var(--mono)}
 .regions{display:flex;gap:6px;margin-top:12px;align-items:center}
 .chip{border:1px solid var(--line-strong);border-radius:3px;padding:3px 9px;font-size:11px}
+.models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.model{border:1px solid var(--line);border-radius:3px;padding:8px;background:#fff;cursor:pointer;text-align:left}
+.model:hover{border-color:var(--line-strong)}
+.model.on{border-color:var(--accent);background:var(--accent-bg)}
+.carthumb{width:100%;height:62px;color:var(--ink);background:#faf9f6;border:1px solid var(--line);padding:4px}
+.model b{display:block;font-size:11px;margin-top:6px}
+.model small{display:block;color:var(--muted);font-size:9px;line-height:1.35;margin-top:1px}
+.fixture{font:9px var(--mono);color:var(--warn)}
 .chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
 .rules{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:8px 9px;border:1px solid var(--line);border-left:2px solid var(--warn);font-size:10px;color:var(--muted)}
 .rules .icon{color:var(--warn);margin-top:1px}
@@ -191,6 +199,11 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
 <body class="inspect region-us">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-car" viewBox="0 0 320 100"><path d="M12 68H40L58 44L94 28H182L216 42L262 50L288 60L304 68V76H12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M98 46H180L204 58H98Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="78" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="240" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-corolla" viewBox="0 0 320 100"><path d="M10 70H38L58 47L96 32H188L222 45L268 52L294 62L308 70V78H10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M100 49H184L208 60H100Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="78" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="242" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-golf" viewBox="0 0 320 100"><path d="M10 70H34L54 44L96 30H204L246 46L284 55L306 68V78H10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M100 47H198L226 59H100Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="80" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="246" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-octavia" viewBox="0 0 320 100"><path d="M8 70H36L56 46L96 31H190L230 42L276 54L306 70V78H8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M100 48H186L216 60H100Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="78" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="244" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-f150" viewBox="0 0 320 100"><path d="M8 70H32L52 44L112 30H150L166 46H232L246 55H300L312 64V78H8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M114 47H148L160 58H114Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M236 56V78" stroke="currentColor"/><circle cx="82" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="260" cy="78" r="12" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-civic" viewBox="0 0 320 100"><path d="M10 72H36L60 51L104 38H186L220 49L266 57L296 66L310 72V80H10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M108 53H182L206 63H108Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="80" cy="80" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="244" cy="80" r="11" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor"/></symbol>
   <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor"/><path d="M3 9h4M17 9h4M3 15h4M17 15h4" stroke="currentColor"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1" fill="none" stroke="currentColor"/><path d="M6 9h12M6 15h12M9 3v18M15 3v18" stroke="currentColor"/></symbol>
@@ -380,6 +393,18 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
               <span class="smallcap" style="margin-left:8px">One part number travels · sellers and rules stay local</span>
             </div>
           </div>
+          <div class="zone" data-n="5" data-role="Exact model shortlist"
+               data-contents="Five high-availability models with generation, region strength and an original silhouette for each."
+               data-invariant="Model selection changes the part list, offer identity and whole-car total — not just a label.">
+            <div class="models" id="modelList">
+              <button class="model on" data-model="corolla"><svg class="carthumb"><use href="#i-corolla"/></svg><b>Toyota Corolla</b><small>E210 · 2019 LE 1.8L<br>50M+ units · global</small></button>
+              <button class="model" data-model="golf"><svg class="carthumb"><use href="#i-golf"/></svg><b>Volkswagen Golf</b><small>Mk7 · 2017 1.4 TSI<br>Europe top spot</small></button>
+              <button class="model" data-model="octavia"><svg class="carthumb"><use href="#i-octavia"/></svg><b>Škoda Octavia</b><small>Mk3 · 2018 1.5 TSI<br>MQB shared parts</small></button>
+              <button class="model" data-model="f150"><svg class="carthumb"><use href="#i-f150"/></svg><b>Ford F-150</b><small>XLT · 2018 3.5L<br>North America volume</small></button>
+              <button class="model" data-model="civic"><svg class="carthumb"><use href="#i-civic"/></svg><b>Honda Civic</b><small>FC · 2019 LX 2.0L<br>deep NA aftermarket</small></button>
+            </div>
+            <div class="smallcap" style="margin-top:8px">Silhouettes are original drawings · fleet and platform notes from the owner brief · part numbers are fixtures pending fitment source</div>
+          </div>
         </section>
 
         <!-- 03 PARTS -->
@@ -427,7 +452,7 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
                    data-invariant="Part number is the key across every seller and region.">
                 <table>
                   <thead><tr><th>Art</th><th>OEM no.</th><th>Part</th><th class="num">Qty</th><th>Fits</th><th class="num">Sellers</th><th class="num">From</th></tr></thead>
-                  <tbody>
+                  <tbody id="partRows">
                     <tr class="partrow"><td><svg class="thumb"><use href="#i-brake"/></svg></td><td class="mono">04465-02220</td><td>Brake pad set, front</td><td class="num">1</td><td>LE 1.8L</td><td class="num">12</td><td class="num rv" data-region="us">$38.40</td><td class="num rv" data-region="eu" style="display:none">€35,30</td></tr>
                     <tr class="partrow"><td><svg class="thumb"><use href="#i-rotor"/></svg></td><td class="mono">43512-0F010</td><td>Rotor, front</td><td class="num">2</td><td>LE 1.8L</td><td class="num">9</td><td class="num rv" data-region="us">$52.10</td><td class="num rv" data-region="eu" style="display:none">€47,90</td></tr>
                     <tr class="partrow"><td><svg class="thumb"><use href="#i-filter"/></svg></td><td class="mono">90915-YZZN1</td><td>Oil filter</td><td class="num">1</td><td>all 1.8L</td><td class="num">21</td><td class="num rv" data-region="us">$6.80</td><td class="num rv" data-region="eu" style="display:none">€6,25</td></tr>
@@ -455,7 +480,7 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
           <div class="zone" data-n="1" data-role="Part identity"
                data-contents="OEM number, name, brand, fit note, and the part thumbnail."
                data-invariant="Offers are cross-references of one OEM number, not loose matches.">
-            <div class="card"><h3><svg class="thumb"><use href="#i-brake"/></svg> 04465-02220 · Brake pad set, front</h3>
+            <div class="card"><h3><svg class="thumb"><use href="#i-brake"/></svg><span id="offerPart">04465-02220 · Brake pad set, front</span></h3>
               <span class="smallcap">Toyota Genuine · fits 2019 Corolla LE 1.8L</span>
             </div>
           </div>
@@ -515,8 +540,8 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
                data-contents="One landed-cost number for the full fitment list, in the active region currency."
                data-invariant="The total is the product — a sum of verified offers, not an estimate.">
             <div class="total">
-              <div class="bignum rv" data-region="us">$1,284.60</div>
-              <div class="bignum rv" data-region="eu" style="display:none">€1.182,60</div>
+              <div class="bignum rv" id="totalUs" data-region="us">$1,284.60</div>
+              <div class="bignum rv" id="totalEu" data-region="eu" style="display:none">€1.182,60</div>
               <div class="meta">142 parts · lowest landed cost · <span class="rv" data-region="us">US</span><span class="rv" data-region="eu" style="display:none">EU</span></div>
             </div>
           </div>
@@ -525,11 +550,11 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
                data-invariant="Comparison uses the same part list on both sides.">
             <div class="bars">
               <div class="barrow"><span>Dealer quote</span><div class="bartrack"><div class="barfill dim"></div></div>
-                <span class="num rv" data-region="us">$2,910.40</span><span class="num rv" data-region="eu" style="display:none">€2.678,00</span></div>
+                <span class="num rv" id="dealerUs" data-region="us">$2,910.40</span><span class="num rv" id="dealerEu" data-region="eu" style="display:none">€2.678,00</span></div>
               <div class="barrow"><span>This list</span><div class="bartrack"><div class="barfill"></div></div>
-                <span class="num cost rv" data-region="us">$1,284.60</span><span class="num cost rv" data-region="eu" style="display:none">€1.182,60</span></div>
+                <span class="num cost rv" id="listUs" data-region="us">$1,284.60</span><span class="num cost rv" id="listEu" data-region="eu" style="display:none">€1.182,60</span></div>
               <div class="barrow"><span>Difference</span><div></div>
-                <span class="num rv" data-region="us">$1,625.80</span><span class="num rv" data-region="eu" style="display:none">€1.495,40</span></div>
+                <span class="num rv" id="diffUs" data-region="us">$1,625.80</span><span class="num rv" id="diffEu" data-region="eu" style="display:none">€1.495,40</span></div>
             </div>
           </div>
           <div class="zone" data-n="3" data-role="Close action and access model"
@@ -573,7 +598,80 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
   var meta=document.getElementById('meta'), url=document.getElementById('url');
   var regionMeta=document.getElementById('regionMeta'), body=document.getElementById('ins-body');
   var title={pitch:'Pitch',vehicle:'Vehicle',parts:'Parts',compare:'Offers',basket:'List'};
-  var screen='pitch', region='us';
+  var screen='pitch', region='us', model='corolla';
+
+  /* Fixture dataset: model and fleet notes from the owner brief; part numbers
+     are placeholders until a fitment source is licensed. No real prices. */
+  var models={
+    corolla:{name:'Toyota Corolla',part:'04465-02220 · Brake pad set, front',us:['$1,284.60','$2,910.40','$1,625.80'],eu:['€1.182,60','€2.678,00','€1.495,40'],parts:[
+      ['04465-02220','Brake pad set, front',1,'LE 1.8L',12,'$38.40','€35,30','i-brake'],
+      ['43512-0F010','Rotor, front',2,'LE 1.8L',9,'$52.10','€47,90','i-rotor'],
+      ['90915-YZZN1','Oil filter',1,'all 1.8L',21,'$6.80','€6,25','i-filter'],
+      ['17801-0T020','Air filter',1,'all 1.8L',15,'$11.30','€10,40','i-air'],
+      ['90919-01253','Spark plug',4,'1.8L CVT',16,'$9.90','€9,10','i-plug'],
+      ['19201-0F010','Water pump',1,'1.8L CVT',7,'$64.00','€58,80','i-pump'],
+      ['90080-17235','Serpentine belt',1,'1.8L CVT',11,'$17.60','€16,20','i-belt'],
+      ['48710-0F010','Strut, front right',1,'LE, FWD',6,'$118.00','€108,40','i-strut'],
+      ['87101-0F010','Blower motor',1,'LE 1.8L',4,'$143.20','€131,60','i-blower']]},
+    golf:{name:'Volkswagen Golf',part:'5Q0698151 · Brake pad set, front',us:['$1,418.40','$3,120.00','$1,701.60'],eu:['€1.302,60','€2.864,00','€1.561,40'],parts:[
+      ['5Q0698151','Brake pad set, front',1,'1.4 TSI',14,'$46.20','€42,40','i-brake'],
+      ['5Q0615301A','Rotor, front',2,'1.4 TSI',11,'$68.50','€62,90','i-rotor'],
+      ['06J115403C','Oil filter',1,'2.0 TSI',19,'$8.40','€7,70','i-filter'],
+      ['1K0127434A','Air filter',1,'1.4 TSI',17,'$12.80','€11,75','i-air'],
+      ['101905621A','Spark plug',4,'1.4 TSI',13,'$11.20','€10,30','i-plug'],
+      ['03C121005','Water pump',1,'1.4 TSI',8,'$72.00','€66,10','i-pump'],
+      ['6Q0260811','Serpentine belt',1,'1.4 TSI',12,'$19.40','€17,80','i-belt'],
+      ['5Q0413031','Strut, front right',1,'1.4 TSI',7,'$129.00','€118,40','i-strut'],
+      ['1K0819021','Blower motor',1,'all Mk7',5,'$151.00','€138,60','i-blower']]},
+    octavia:{name:'Škoda Octavia',part:'5Q0698151 · Brake pad set, front',us:['$1,392.80','$3,050.00','$1,657.20'],eu:['€1.278,20','€2.798,00','€1.519,80'],parts:[
+      ['5Q0698151','Brake pad set, front',1,'1.5 TSI',13,'$44.80','€41,10','i-brake'],
+      ['5Q0615301A','Rotor, front',2,'1.5 TSI',10,'$66.20','€60,80','i-rotor'],
+      ['06J115403C','Oil filter',1,'1.5 TSI',18,'$8.10','€7,45','i-filter'],
+      ['1K0127434A','Air filter',1,'1.5 TSI',16,'$12.20','€11,20','i-air'],
+      ['101905621A','Spark plug',4,'1.5 TSI',12,'$10.80','€9,90','i-plug'],
+      ['03C121005','Water pump',1,'1.5 TSI',7,'$70.40','€64,60','i-pump'],
+      ['6Q0260811','Serpentine belt',1,'1.5 TSI',11,'$18.60','€17,10','i-belt'],
+      ['5Q0413031','Strut, front right',1,'1.5 TSI',6,'$124.00','€113,80','i-strut'],
+      ['1K0819021','Blower motor',1,'all Mk3',5,'$146.00','€134,00','i-blower']]},
+    f150:{name:'Ford F-150',part:'FL3Z-2V001-A · Brake pad set, front',us:['$1,876.40','$4,120.00','$2,243.60'],eu:['€1.722,30','€3.780,00','€2.057,70'],parts:[
+      ['FL3Z-2V001-A','Brake pad set, front',1,'3.5 EcoBoost',16,'$58.40','€53,60','i-brake'],
+      ['FL3Z-1125-A','Rotor, front',2,'3.5 EcoBoost',12,'$84.20','€77,30','i-rotor'],
+      ['FL-820S','Oil filter',1,'3.5 EcoBoost',24,'$9.60','€8,80','i-filter'],
+      ['FA-1883','Air filter',1,'3.5 EcoBoost',20,'$15.80','€14,50','i-air'],
+      ['SP-479','Spark plug',6,'3.5 EcoBoost',15,'$13.40','€12,30','i-plug'],
+      ['FR3Z-8501-A','Water pump',1,'3.5 EcoBoost',6,'$98.00','€89,90','i-pump'],
+      ['JK4-8620-A','Serpentine belt',1,'3.5 EcoBoost',10,'$24.60','€22,60','i-belt'],
+      ['FL3Z-18124-A','Strut, front right',1,'4x4',7,'$156.00','€143,20','i-strut'],
+      ['FX3Z-19805-A','Blower motor',1,'all XLT',5,'$172.00','€157,90','i-blower']]},
+    civic:{name:'Honda Civic',part:'45022-TBA-A00 · Brake pad set, front',us:['$1,318.60','$2,980.00','$1,661.40'],eu:['€1.210,40','€2.734,00','€1.523,60'],parts:[
+      ['45022-TBA-A00','Brake pad set, front',1,'2.0L LX',15,'$41.20','€37,80','i-brake'],
+      ['45251-TBA-A00','Rotor, front',2,'2.0L LX',12,'$59.80','€54,90','i-rotor'],
+      ['15400-PLM-A02','Oil filter',1,'all 2.0L',22,'$7.40','€6,80','i-filter'],
+      ['17220-5A0-A00','Air filter',1,'2.0L LX',18,'$11.90','€10,90','i-air'],
+      ['12290-59B-003','Spark plug',4,'2.0L LX',14,'$10.60','€9,70','i-plug'],
+      ['19200-5A0-003','Water pump',1,'2.0L LX',8,'$69.40','€63,70','i-pump'],
+      ['31120-5A0-003','Serpentine belt',1,'2.0L LX',11,'$18.20','€16,70','i-belt'],
+      ['51620-TBA-A01','Strut, front right',1,'2.0L LX',6,'$122.00','€111,90','i-strut'],
+      ['79310-TBA-A01','Blower motor',1,'all FC',5,'$148.00','€135,80','i-blower']]}};
+
+  function renderParts(){
+    var m=models[model];
+    document.getElementById('partRows').innerHTML=m.parts.map(function(p){
+      return '<tr class="partrow"><td><svg class="thumb"><use href="#'+p[7]+'"/></svg></td><td class="mono">'+p[0]+'</td><td>'+p[1]+'</td><td class="num">'+p[2]+'</td><td>'+p[3]+'</td><td class="num">'+p[4]+'</td><td class="num rv" data-region="us">'+p[5]+'</td><td class="num rv" data-region="eu" style="display:none">'+p[6]+'</td></tr>';
+    }).join('');
+    document.querySelectorAll('[data-region]').forEach(function(el){el.style.display=(el.dataset.region===region)?'':'none'});
+    document.getElementById('offerPart').textContent=m.part;
+    ['total','dealer','list','diff'].forEach(function(k){
+      document.getElementById(k+'Us').textContent=m.us[k==='total'?0:k==='dealer'?1:k==='list'?0:2];
+      document.getElementById(k+'Eu').textContent=m.eu[k==='total'?0:k==='dealer'?1:k==='list'?0:2];
+    });
+  }
+  function setModel(id){
+    model=id;
+    document.querySelectorAll('.model').forEach(function(b){b.classList.toggle('on',b.dataset.model===id)});
+    renderParts();
+    body.innerHTML='<div class="ins-empty">Model '+models[id].name+' — part list, offer identity and total updated</div>';
+  }
 
   function show(id){
     screen=id;
@@ -608,6 +706,7 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
   document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.goto)})});
   document.querySelectorAll('[data-region-btn]').forEach(function(b){b.addEventListener('click',function(){setRegion(b.dataset.regionBtn)})});
   document.querySelectorAll('.zone').forEach(function(z){z.addEventListener('click',function(e){e.stopPropagation();inspect(z)})});
+  document.querySelectorAll('.model').forEach(function(b){b.addEventListener('click',function(){setModel(b.dataset.model)})});
   var toggle=document.getElementById('toggle');
   toggle.addEventListener('click',function(){
     var on=document.body.classList.toggle('inspect');
@@ -621,7 +720,7 @@ kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;
     if(e.key==='e'){setRegion('eu');return}
     if(e.key==='i'){toggle.click()}
   });
-  setRegion('us'); show('pitch');
+  setRegion('us'); show('pitch'); renderParts();
 })();
 </script>
 </body>

@@ -11,6 +11,9 @@ and focused.
 Iteration 2 — visuals on every surface, US/EU switch with different rules and
 sources, and access/searches as the product outside the US.
 
+Iteration 3 — exact model shortlist with five cars, model-specific OEM part
+rows, and totals that change with the selected model.
+
 ## Tokens
 
 - Paper `#faf9f6`, surface `#fff`, ink `#1b1d1c`, muted `#6f736e`
@@ -76,8 +79,24 @@ sources, and access/searches as the product outside the US.
 - Outside the US, affiliate coverage is partial, so search credits are primary
 - No signup wall and no card before value; the email list is the close moment
 
+## Model catalog (iteration 3)
+
+- Five exact models from the owner brief — Toyota Corolla (50M+ units, widest
+  global fleet), Volkswagen Golf (Europe top spot), Škoda Octavia (MQB shared
+  parts), Ford F-150 and Honda Civic (North America volume and aftermarket)
+- Each model has a generation/trim line, region-strength note, original SVG
+  silhouette, nine OEM part rows, offer identity and a whole-car total
+- Selecting a model rewrites the part table, offer line and comparison numbers
+  — it is not a label change
+- Part numbers and prices are fixtures pending a licensed fitment source; the
+  mock says so on the screen. Fleet and platform notes come from the brief.
+- Generated photos were attempted and failed on insufficient OpenCode image
+  credits. The $0 constraint rules out topping up, so the cards use original
+  SVG silhouettes instead. No external image requests.
+
 ## Not done here
 
 - No dark variant
 - No real API calls, no persistence, no navigation outside the five screens
+- No licensed fitment data — part numbers are fixtures
 - No production code; delete this folder to undo
