@@ -1,0 +1,628 @@
+<!doctype html>
+<!-- Question settled: what does the pitch flow look like — visuals, US/EU rules, access model.
+     Iteration 2. Single direction, five screens, clickable zones. Target: web app. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitment index — pitch mock v2</title>
+<style>
+:root{
+  --paper:#faf9f6; --surface:#fff; --ink:#1b1d1c; --muted:#6f736e;
+  --line:#e2e3de; --line-strong:#c9cbc4; --accent:#2f6b57; --accent-bg:#eaf2ed;
+  --soft:#f3f4f0; --warn:#8a5a2b; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.45 var(--sans);overflow:hidden}
+button{font:inherit;color:inherit}
+svg{display:block}
+.icon{width:14px;height:14px;flex:none}
+.thumb{width:22px;height:22px;color:var(--muted)}
+
+.app{display:grid;grid-template-rows:44px 1fr;height:100vh}
+.topbar{display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font-weight:600;letter-spacing:-.01em;font-size:14px}
+.tag{border:1px solid var(--line-strong);border-radius:3px;padding:1px 6px;font-size:10px;color:var(--muted)}
+.spacer{flex:1}
+.topmeta{font:11px var(--mono);color:var(--muted)}
+.tbtn{background:none;border:1px solid var(--line-strong);border-radius:3px;padding:3px 9px;font-size:11px;cursor:pointer}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.tbtn[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.switch{display:flex;border:1px solid var(--line-strong);border-radius:3px;overflow:hidden}
+.rbtn{display:flex;align-items:center;gap:5px;background:#fff;border:0;border-right:1px solid var(--line-strong);padding:4px 11px;font:11px var(--mono);cursor:pointer}
+.rbtn:last-child{border-right:0}
+.rbtn.on{background:var(--accent);color:#fff}
+.rbtn:not(.on){color:var(--muted)}
+.rbtn .icon{width:11px;height:11px}
+
+.workspace{display:grid;grid-template-columns:186px minmax(0,1fr) 292px;min-height:0}
+.rail{border-right:1px solid var(--line);background:var(--surface);padding:14px 10px;overflow:auto}
+.rail-label{font-size:10px;color:var(--muted);padding:0 8px 8px}
+.nav-item{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;padding:7px 8px;cursor:pointer;border-radius:0 3px 3px 0}
+.nav-item:hover{background:var(--soft)}
+.nav-item[aria-current="true"]{border-left-color:var(--accent);background:var(--accent-bg)}
+.nav-n{font:10px var(--mono);color:var(--muted);margin-right:7px}
+.nav-t{font-size:12px;font-weight:600}
+.nav-s{display:block;font-size:10px;color:var(--muted);padding-left:24px;margin-top:1px}
+
+.stage{min-width:0;display:flex;flex-direction:column;padding:14px;overflow:auto}
+.shell{flex:1;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.chrome{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--line-strong)}
+.url{font:11px var(--mono);color:var(--muted);margin-left:8px}
+.screen{display:none;padding:18px 22px 24px;overflow:auto}
+.screen[data-active="true"]{display:block}
+.screenhead{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.screenhead h1{font-size:16px;letter-spacing:-.02em;margin:0;font-weight:600}
+.screenhead .kicker{font:10px var(--mono);color:var(--accent)}
+.screenhead .note{font-size:11px;color:var(--muted);margin-left:auto}
+
+.zone{position:relative;border:1px solid transparent;border-radius:3px;padding:8px;margin:-8px;cursor:pointer}
+.zone:hover{background:var(--soft)}
+body.inspect .zone{border-style:dashed;border-color:var(--line-strong)}
+body.inspect .zone::after{content:attr(data-n);position:absolute;top:-7px;right:-7px;background:var(--accent);color:#fff;font:9px var(--mono);border-radius:2px;padding:1px 4px}
+.zone.active{border-color:var(--accent)!important;background:var(--accent-bg)!important}
+
+/* service lockups — original monogram marks, not copied artwork */
+.svc{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);white-space:nowrap}
+.mark{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font:9px var(--mono);border:1px solid var(--line-strong);background:#fff;color:var(--ink);flex:none}
+.mark.nhtsa{border-radius:2px 2px 8px 8px;background:var(--ink);color:#fff}
+.mark.ebay{border-radius:3px;border-color:var(--accent);color:var(--accent);font-weight:700}
+.mark.osm{border-radius:50%;background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.mark.apify{border-radius:8px;background:var(--ink);color:#fff}
+.mark.tecdoc{border-radius:0;background:var(--soft);font-weight:700}
+.mark.aces{border-radius:2px;border-style:double;border-width:3px}
+.mark.shop{border-radius:2px 8px 2px 2px;background:var(--soft)}
+.mark.dealer{border-radius:8px 2px 8px 2px;background:var(--soft)}
+.svcrow{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:center;padding:4px 0 14px}
+.hero h2{font-size:34px;line-height:1.12;letter-spacing:-.035em;font-weight:600;margin:0 0 8px;max-width:19ch}
+.hero p{margin:0;color:var(--muted);font-size:13px;max-width:52ch}
+.carvisual{border:1px solid var(--line);border-radius:3px;padding:8px 10px 6px;background:#fcfcfa;position:relative}
+.carvisual svg{width:100%;height:88px;color:var(--ink)}
+.callouts{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--muted);margin-top:2px}
+.callouts b{color:var(--accent);font-weight:400}
+
+.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end;border-top:1px solid var(--line);padding-top:14px}
+.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+.field input{width:100%;height:30px;border:1px solid var(--line-strong);border-radius:3px;padding:0 8px;font:12px var(--sans);background:#fff}
+.field input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.go{height:30px;padding:0 14px;background:var(--accent);color:#fff;border:0;border-radius:3px;cursor:pointer;font-size:12px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:1px solid var(--line);border-radius:3px}
+.proof div{padding:10px 12px;font-size:12px}
+.proof div+div{border-left:1px solid var(--line)}
+.proof span{display:block;font:10px var(--mono);color:var(--muted);margin-top:2px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px;border:1px solid var(--line);border-radius:3px}
+.flow div{padding:10px 12px;display:flex;gap:8px;align-items:flex-start}
+.flow div+div{border-left:1px solid var(--line)}
+.flow b{display:block;font-weight:600;font-size:12px}
+.flow small{color:var(--muted);font-size:10px}
+.flow .icon{color:var(--accent);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line-strong);padding:5px 6px;font-size:10px}
+td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--mono)}
+.num{text-align:right;font-family:var(--mono)}
+.cost{color:var(--accent)}
+.smallcap{font-size:10px;color:var(--muted)}
+.commercial{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.commercial div{border:1px solid var(--line);border-radius:3px;padding:9px 11px}
+.commercial b{display:block;font-size:11px;font-weight:600}
+.commercial small{color:var(--muted);font-size:10px}
+
+/* vehicle */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line);border-radius:3px;padding:12px}
+.card h3{margin:0 0 10px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
+.vin{width:100%;height:32px;border:1px solid var(--line-strong);border-radius:3px;padding:0 9px;font:13px var(--mono);letter-spacing:.04em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:11px;margin-top:10px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-family:var(--mono)}
+.regions{display:flex;gap:6px;margin-top:12px;align-items:center}
+.chip{border:1px solid var(--line-strong);border-radius:3px;padding:3px 9px;font-size:11px}
+.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.rules{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:8px 9px;border:1px solid var(--line);border-left:2px solid var(--warn);font-size:10px;color:var(--muted)}
+.rules .icon{color:var(--warn);margin-top:1px}
+
+/* parts */
+.catalog{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px}
+.facets{border:1px solid var(--line);border-radius:3px;padding:10px}
+.fgroup{margin-bottom:12px}
+.fgroup h4{margin:0 0 5px;font-size:10px;color:var(--muted);font-weight:600}
+.fitem{display:flex;justify-content:space-between;align-items:center;padding:2px 0;font-size:11px}
+.fitem.sel{color:var(--accent);font-weight:600}
+.fitem .n{font-family:var(--mono);color:var(--muted)}
+.fitem .icon{width:12px;height:12px;margin-right:5px;color:var(--muted)}
+.tabbar{display:flex;gap:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tab{padding:0 0 6px;font-size:11px;color:var(--muted);cursor:pointer}
+.tab.on{color:var(--ink);border-bottom:2px solid var(--accent);font-weight:600}
+.partrow:hover td{background:var(--soft)}
+.pill{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;padding:1px 5px;color:var(--muted)}
+.notice{margin-top:10px;padding:7px 9px;border:1px solid var(--line);border-left:2px solid var(--warn);font-size:10px;color:var(--muted);background:#fdfbf7}
+
+/* offers */
+.offers td{padding:6px}
+.best td{background:var(--accent-bg)}
+.seller{display:flex;align-items:center;gap:6px}
+.map{border:1px solid var(--line);border-radius:3px;padding:10px;margin-top:12px;background:#fcfcfa}
+.map svg{width:100%;height:112px}
+.mappin{fill:var(--accent)}
+.mappin.alt{fill:var(--muted)}
+.maplabels{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--muted);margin-top:4px}
+.actions{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.actions .primary{background:var(--accent);color:#fff;border:0;border-radius:3px;padding:7px 16px;cursor:pointer;font-size:12px}
+.actions .quiet{background:none;border:1px solid var(--line-strong);border-radius:3px;padding:7px 12px;cursor:pointer;font-size:11px}
+
+/* list */
+.total{display:flex;align-items:flex-end;gap:18px;padding:4px 0 12px}
+.bignum{font-size:44px;line-height:1;letter-spacing:-.04em;font-weight:600}
+.total .meta{font-size:11px;color:var(--muted);padding-bottom:6px}
+.bars{margin-top:8px}
+.barrow{display:grid;grid-template-columns:100px minmax(0,1fr) 90px;gap:10px;align-items:center;padding:5px 0;font-size:11px}
+.bartrack{height:9px;background:var(--soft);border-radius:2px;overflow:hidden}
+.barfill{height:100%;background:var(--accent);width:100%}
+.barfill.dim{background:var(--line-strong);width:56%}
+.closebox{border:1px solid var(--accent);background:var(--accent-bg);border-radius:3px;padding:14px;margin-top:16px}
+.closebox h3{margin:0 0 4px;font-size:13px;font-weight:600}
+.closebox p{margin:0 0 12px;font-size:11px;color:var(--muted)}
+.closebox input{width:240px;height:30px;border:1px solid var(--accent);border-radius:3px;padding:0 9px;font:12px var(--sans)}
+.closebox button{height:30px;padding:0 14px;background:var(--accent);color:#fff;border:0;border-radius:3px;cursor:pointer;font-size:12px;margin-left:6px}
+
+/* inspector */
+.inspector{border-left:1px solid var(--line);background:var(--surface);padding:14px 15px;overflow:auto}
+.inspector h3{margin:0 0 4px;font-size:12px;font-weight:600}
+.inspector .hint{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.ins-row{margin-bottom:14px}
+.ins-row b{display:block;font:10px var(--mono);color:var(--accent);margin-bottom:3px}
+.ins-row p{margin:0;font-size:11px;line-height:1.5}
+.ins-empty{border:1px dashed var(--line-strong);border-radius:3px;padding:12px;font-size:11px;color:var(--muted);line-height:1.5}
+kbd{font:10px var(--mono);border:1px solid var(--line-strong);border-radius:2px;padding:0 4px}
+@media(max-width:1180px){.hero{grid-template-columns:1fr}.hero .carvisual{display:none}}
+@media(max-width:1100px){.workspace{grid-template-columns:150px minmax(0,1fr)}.inspector{display:none}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.rail{display:none}.formgrid{grid-template-columns:1fr 1fr}.catalog,.split{grid-template-columns:1fr}.commercial{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="inspect region-us">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-car" viewBox="0 0 320 100"><path d="M12 68H40L58 44L94 28H182L216 42L262 50L288 60L304 68V76H12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M98 46H180L204 58H98Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="78" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="240" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor"/><path d="M3 9h4M17 9h4M3 15h4M17 15h4" stroke="currentColor"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1" fill="none" stroke="currentColor"/><path d="M6 9h12M6 15h12M9 3v18M15 3v18" stroke="currentColor"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1" fill="none" stroke="currentColor"/><path d="M7 8h10M7 12h10M7 16h10" stroke="currentColor"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="9" rx="1" fill="none" stroke="currentColor"/><path d="M10 5v3M14 5v3M12 17v4M6 11h2M16 11h2" stroke="currentColor"/></symbol>
+  <symbol id="i-pump" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor"/><path d="M12 12l5-4M12 12l-4 5M12 12l-5-4" stroke="currentColor"/></symbol>
+  <symbol id="i-belt" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="4" fill="none" stroke="currentColor"/><ellipse cx="12" cy="16" rx="6" ry="3" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="i-strut" viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M6 7l12 2M18 7L6 9M6 11l12 2M18 11L6 13M6 15l12 2M18 15L6 17" stroke="currentColor"/></symbol>
+  <symbol id="i-blower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"/><path d="M12 12c3-4 6-1 3 3-2 3-6 1-5-2" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="i-rotor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor"/><circle cx="12" cy="5" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="12" cy="19" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="none" stroke="currentColor"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor"/><path d="M15 15l6 6" stroke="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3Z" fill="none" stroke="currentColor"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10" stroke="currentColor"/><circle cx="18" cy="19" r="2" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3" stroke="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor"/></symbol>
+</svg>
+
+<div class="app">
+  <div class="topbar">
+    <span class="brand">Fitment index</span>
+    <span class="tag">MOCK v2</span>
+    <div class="switch" role="group" aria-label="Region">
+      <button class="rbtn on" data-region-btn="us"><svg class="icon"><use href="#i-globe"/></svg>US</button>
+      <button class="rbtn" data-region-btn="eu"><svg class="icon"><use href="#i-globe"/></svg>EU</button>
+    </div>
+    <span class="topmeta" id="regionMeta">US · USD · miles</span>
+    <span class="spacer"></span>
+    <span class="topmeta" id="meta">01 / 05</span>
+    <button class="tbtn" id="toggle" aria-pressed="true">Zones on</button>
+  </div>
+
+  <div class="workspace">
+    <nav class="rail" aria-label="Screens">
+      <div class="rail-label">PITCH FLOW</div>
+      <button class="nav-item" data-screen="pitch" aria-current="true"><span class="nav-n">01</span><span class="nav-t">Pitch</span><span class="nav-s">one line, one input</span></button>
+      <button class="nav-item" data-screen="vehicle"><span class="nav-n">02</span><span class="nav-t">Vehicle</span><span class="nav-s">exact config or VIN</span></button>
+      <button class="nav-item" data-screen="parts"><span class="nav-n">03</span><span class="nav-t">Parts</span><span class="nav-s">factory catalog</span></button>
+      <button class="nav-item" data-screen="compare"><span class="nav-n">04</span><span class="nav-t">Offers</span><span class="nav-s">cheapest, closest</span></button>
+      <button class="nav-item" data-screen="basket"><span class="nav-n">05</span><span class="nav-t">List</span><span class="nav-s">whole car total</span></button>
+      <div class="rail-label" style="margin-top:18px">KEYS</div>
+      <div style="font-size:10px;color:var(--muted);padding:0 8px;line-height:1.9"><kbd>1</kbd>–<kbd>5</kbd> screens<br><kbd>u</kbd> / <kbd>e</kbd> region<br><kbd>i</kbd> zones</div>
+    </nav>
+
+    <main class="stage">
+      <div class="shell">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="url">fitment.index / us</span></div>
+
+        <!-- 01 PITCH -->
+        <section class="screen" data-screen="pitch" data-active="true">
+          <div class="screenhead"><span class="kicker">01</span><h1>Pitch</h1><span class="note">Global · free · no card</span></div>
+
+          <div class="zone" data-n="1" data-role="Hero with fitment visual"
+               data-contents="Value sentence, entry promise, side-view car with four system callouts and a part-number strip."
+               data-invariant="Every visual is information — the car diagram labels systems, it is not decoration.">
+            <div class="hero">
+              <div><h2>Every factory part for one car</h2>
+                <p>Fitment, part numbers, and the lowest landed cost from sellers near you. US and EU rules, one switch.</p></div>
+              <div class="carvisual">
+                <svg viewBox="0 0 320 100"><use href="#i-car"/></svg>
+                <div class="callouts"><span><b>01</b> Brakes</span><span><b>02</b> Engine</span><span><b>03</b> Electrical</span><span><b>04</b> Body</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone" data-n="2" data-role="Entry"
+               data-contents="Make, model, year, trim — or one VIN. Command: Find parts."
+               data-invariant="Exact config, not a model name. Trim and engine decide fitment.">
+            <div class="formgrid">
+              <div class="field"><label>Make</label><input value="Toyota" aria-label="Make"></div>
+              <div class="field"><label>Model</label><input value="Corolla" aria-label="Model"></div>
+              <div class="field"><label>Year</label><input value="2019" aria-label="Year"></div>
+              <div class="field"><label>Trim</label><input value="LE 1.8L" aria-label="Trim"></div>
+              <button class="go">Find parts</button>
+            </div>
+          </div>
+
+          <div class="zone" data-n="3" data-role="Terms strip"
+               data-contents="Free · No account · No card · three searches to start."
+               data-invariant="Nothing paid before value. Searches are the meter, not a trial clock.">
+            <div class="proof">
+              <div>Free<span>core, forever</span></div>
+              <div>No account<span>no signup wall</span></div>
+              <div>3 searches<span>then alpha access</span></div>
+            </div>
+          </div>
+
+          <div class="zone" data-n="4" data-role="Flow"
+               data-contents="Decode, Fitment, Offers, List — each with an icon and one-line job."
+               data-invariant="Each step is a separate service; a region can swap sources without changing the flow.">
+            <div class="flow">
+              <div><svg class="icon"><use href="#i-key"/></svg><span><b>Decode</b><small>config, not name</small></span></div>
+              <div><svg class="icon"><use href="#i-gear"/></svg><span><b>Fitment</b><small>OEM part numbers</small></span></div>
+              <div><svg class="icon"><use href="#i-search"/></svg><span><b>Offers</b><small>price + distance</small></span></div>
+              <div><svg class="icon"><use href="#i-list"/></svg><span><b>List</b><small>one total to act on</small></span></div>
+            </div>
+          </div>
+
+          <div class="zone" data-n="5" data-role="Sources ledger and service marks"
+               data-contents="Source, used for, cost, region. Service lockups for every provider."
+               data-invariant="$0 to start; sources differ by region because the rules differ.">
+            <table>
+              <thead><tr><th>Source</th><th>Used for</th><th class="num">Cost</th></tr></thead>
+              <tbody class="rv" data-region="us">
+                <tr><td><span class="svc"><span class="mark nhtsa">N</span>NHTSA vPIC</span></td><td>Decode</td><td class="num cost">$0</td></tr>
+                <tr><td><span class="svc"><span class="mark ebay">e</span>eBay Browse</span></td><td>US prices</td><td class="num cost">$0</td></tr>
+                <tr><td><span class="svc"><span class="mark osm">O</span>OpenStreetMap</span></td><td>Nearby shops</td><td class="num cost">$0</td></tr>
+                <tr><td><span class="svc"><span class="mark apify">A</span>Apify fallback</span></td><td>Long tail</td><td class="num">per run</td></tr>
+              </tbody>
+              <tbody class="rv" data-region="eu" style="display:none">
+                <tr><td><span class="svc"><span class="mark nhtsa">N</span>EU VIN + type approval</span></td><td>Decode</td><td class="num cost">€0</td></tr>
+                <tr><td><span class="svc"><span class="mark ebay">e</span>eBay DE / EU</span></td><td>EU prices</td><td class="num cost">€0</td></tr>
+                <tr><td><span class="svc"><span class="mark tecdoc">T</span>TecDoc</span></td><td>Fitment</td><td class="num">licensed</td></tr>
+                <tr><td><span class="svc"><span class="mark osm">O</span>OpenStreetMap</span></td><td>Nearby shops</td><td class="num cost">€0</td></tr>
+              </tbody>
+            </table>
+            <div class="svcrow">
+              <span class="rv" data-region="us"><span class="svc"><span class="mark aces">A</span>Auto Care ACES / PIES</span></span>
+              <span class="rv" data-region="eu" style="display:none"><span class="svc"><span class="mark aces">G</span>GPSR + 14-day withdrawal</span></span>
+              <span class="svc"><span class="mark shop">S</span>Local shops</span>
+              <span class="svc"><span class="mark dealer">D</span>Dealer counters</span>
+            </div>
+          </div>
+
+          <div class="zone" data-n="6" data-role="Commercial model"
+               data-contents="Alpha access, search credits, affiliate where available. Region decides the mix."
+               data-invariant="Outside the US, access and searches are the product — affiliate is secondary.">
+            <div class="commercial">
+              <div class="rv" data-region="us"><b>Alpha access</b><small>early routes, weekly data refresh</small></div>
+              <div class="rv" data-region="us"><b>Search credits</b><small>bundle after 3 free searches</small></div>
+              <div class="rv" data-region="us"><b>Affiliate links</b><small>available on US listings</small></div>
+              <div class="rv" data-region="eu" style="display:none"><b>Alpha access</b><small>EU rules included from day one</small></div>
+              <div class="rv" data-region="eu" style="display:none"><b>Search credits</b><small>primary revenue outside US</small></div>
+              <div class="rv" data-region="eu" style="display:none"><b>Affiliate links</b><small>partial coverage across EU sites</small></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 VEHICLE -->
+        <section class="screen" data-screen="vehicle">
+          <div class="screenhead"><span class="kicker">02</span><h1>Vehicle</h1><span class="note">One config, not a name</span></div>
+          <div class="split">
+            <div class="zone" data-n="1" data-role="VIN path"
+                 data-contents="VIN field plus decode service lockup. US uses NHTSA vPIC, EU uses type approval data."
+                 data-invariant="VIN is the exact path; model text is the fallback.">
+              <div class="card"><h3><svg class="icon"><use href="#i-key"/></svg> VIN</h3>
+                <input class="vin" value="JTNK4RBEXK3012345" aria-label="VIN">
+                <div class="svcrow" style="margin-top:8px;border-top:0;padding-top:0">
+                  <span class="rv" data-region="us"><span class="svc"><span class="mark nhtsa">N</span>NHTSA vPIC · free decode</span></span>
+                  <span class="rv" data-region="eu" style="display:none"><span class="svc"><span class="mark nhtsa">N</span>EU type approval · COC data</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="zone" data-n="2" data-role="Selector path"
+                 data-contents="Make, model, year, trim, market."
+                 data-invariant="Trim and engine are required; a bare model name is not enough.">
+              <div class="card"><h3><svg class="icon"><use href="#i-car"/></svg> Or select</h3>
+                <div class="formgrid" style="grid-template-columns:1fr 1fr">
+                  <div class="field"><label>Make</label><input value="Toyota"></div>
+                  <div class="field"><label>Model</label><input value="Corolla"></div>
+                  <div class="field"><label>Year</label><input value="2019"></div>
+                  <div class="field"><label>Trim</label><input value="LE 1.8L CVT"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="zone" data-n="3" data-role="Decoded config and rules"
+               data-contents="Engine, transmission, market, build date — and the region rule strip underneath."
+               data-invariant="Part fitment keys off this block; tax, VAT and safety rules key off the region.">
+            <div class="card" style="margin-top:14px"><h3><svg class="icon"><use href="#i-shield"/></svg> Decoded</h3>
+              <dl class="kv">
+                <dt>Engine</dt><dd>2ZR-FAE · 1.8L I4</dd>
+                <dt>Transmission</dt><dd>CVT</dd>
+                <dt>Market</dt><dd class="rv" data-region="us">US</dd><dd class="rv" data-region="eu" style="display:none">EU · DE</dd>
+                <dt>Build</dt><dd>2018-11</dd>
+              </dl>
+              <div class="rules rv" data-region="us"><svg class="icon"><use href="#i-shield"/></svg><span>State sales tax added at checkout · used parts rules vary by state · no EU product-safety duty</span></div>
+              <div class="rules rv" data-region="eu" style="display:none"><svg class="icon"><use href="#i-shield"/></svg><span>VAT included in displayed price · GPSR responsible person required · 14-day withdrawal · local language listing</span></div>
+            </div>
+          </div>
+          <div class="zone" data-n="4" data-role="Region coverage"
+               data-contents="US live, EU live, JP later. Both regions share the flow, not the rules."
+               data-invariant="Region switch is one click and changes data sources, units and law.">
+            <div class="regions">
+              <span class="chip on">US</span><span class="chip on">EU</span><span class="chip" style="color:var(--muted)">JP</span>
+              <span class="smallcap" style="margin-left:8px">One part number travels · sellers and rules stay local</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 PARTS -->
+        <section class="screen" data-screen="parts">
+          <div class="screenhead"><span class="kicker">03</span><h1>Parts</h1>
+            <span class="note rv" data-region="us">142 mapped · 3 without fitment · USD</span>
+            <span class="note rv" data-region="eu" style="display:none">142 mapped · 3 without fitment · EUR</span>
+          </div>
+          <div class="catalog">
+            <div class="zone" data-n="1" data-role="Facets with system icons"
+                 data-contents="System, brand, availability. Each system carries its own icon and count."
+                 data-invariant="Filtered result is always a subset of the decoded config parts.">
+              <div class="facets">
+                <div class="fgroup"><h4>System</h4>
+                  <div class="fitem sel"><span><svg class="icon"><use href="#i-brake"/></svg>Brakes</span><span class="n">18</span></div>
+                  <div class="fitem"><span><svg class="icon"><use href="#i-pump"/></svg>Engine</span><span class="n">41</span></div>
+                  <div class="fitem"><span><svg class="icon"><use href="#i-strut"/></svg>Suspension</span><span class="n">26</span></div>
+                  <div class="fitem"><span><svg class="icon"><use href="#i-plug"/></svg>Electrical</span><span class="n">33</span></div>
+                  <div class="fitem"><span><svg class="icon"><use href="#i-filter"/></svg>Fluids</span><span class="n">12</span></div>
+                  <div class="fitem"><span><svg class="icon"><use href="#i-air"/></svg>Body</span><span class="n">12</span></div>
+                </div>
+                <div class="fgroup"><h4>Brand</h4>
+                  <div class="fitem"><span>Toyota Genuine</span><span class="n">142</span></div>
+                  <div class="fitem"><span>Denso</span><span class="n">28</span></div>
+                  <div class="fitem"><span>Aisin</span><span class="n">19</span></div>
+                </div>
+                <div class="fgroup"><h4>Availability</h4>
+                  <div class="fitem"><span>Nearby stock</span><span class="n">61</span></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="zone" data-n="2" data-role="Catalog tabs and source"
+                   data-contents="All parts, With offers, Nearby only — plus the fitment source lockup for the active region."
+                   data-invariant="Tab changes the view, never the part numbers.">
+                <div class="tabbar"><span class="tab on">All parts</span><span class="tab">With offers</span><span class="tab">Nearby only</span>
+                  <span class="svc" style="margin-left:auto">
+                    <span class="rv" data-region="us"><span class="mark aces">A</span>ACES / PIES</span>
+                    <span class="rv" data-region="eu" style="display:none"><span class="mark tecdoc">T</span>TecDoc</span>
+                  </span>
+                </div>
+              </div>
+              <div class="zone" data-n="3" data-role="Part table with thumbnails"
+                   data-contents="Art, OEM number, name, quantity, fit note, seller count, lowest price. Row opens offers."
+                   data-invariant="Part number is the key across every seller and region.">
+                <table>
+                  <thead><tr><th>Art</th><th>OEM no.</th><th>Part</th><th class="num">Qty</th><th>Fits</th><th class="num">Sellers</th><th class="num">From</th></tr></thead>
+                  <tbody>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-brake"/></svg></td><td class="mono">04465-02220</td><td>Brake pad set, front</td><td class="num">1</td><td>LE 1.8L</td><td class="num">12</td><td class="num rv" data-region="us">$38.40</td><td class="num rv" data-region="eu" style="display:none">€35,30</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-rotor"/></svg></td><td class="mono">43512-0F010</td><td>Rotor, front</td><td class="num">2</td><td>LE 1.8L</td><td class="num">9</td><td class="num rv" data-region="us">$52.10</td><td class="num rv" data-region="eu" style="display:none">€47,90</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-filter"/></svg></td><td class="mono">90915-YZZN1</td><td>Oil filter</td><td class="num">1</td><td>all 1.8L</td><td class="num">21</td><td class="num rv" data-region="us">$6.80</td><td class="num rv" data-region="eu" style="display:none">€6,25</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-air"/></svg></td><td class="mono">17801-0T020</td><td>Air filter</td><td class="num">1</td><td>all 1.8L</td><td class="num">15</td><td class="num rv" data-region="us">$11.30</td><td class="num rv" data-region="eu" style="display:none">€10,40</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-plug"/></svg></td><td class="mono">90919-01253</td><td>Spark plug</td><td class="num">4</td><td>1.8L CVT</td><td class="num">16</td><td class="num rv" data-region="us">$9.90</td><td class="num rv" data-region="eu" style="display:none">€9,10</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-pump"/></svg></td><td class="mono">19201-0F010</td><td>Water pump</td><td class="num">1</td><td>1.8L CVT</td><td class="num">7</td><td class="num rv" data-region="us">$64.00</td><td class="num rv" data-region="eu" style="display:none">€58,80</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-belt"/></svg></td><td class="mono">90080-17235</td><td>Serpentine belt</td><td class="num">1</td><td>1.8L CVT</td><td class="num">11</td><td class="num rv" data-region="us">$17.60</td><td class="num rv" data-region="eu" style="display:none">€16,20</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-strut"/></svg></td><td class="mono">48710-0F010</td><td>Strut, front right</td><td class="num">1</td><td>LE, FWD</td><td class="num">6</td><td class="num rv" data-region="us">$118.00</td><td class="num rv" data-region="eu" style="display:none">€108,40</td></tr>
+                    <tr class="partrow"><td><svg class="thumb"><use href="#i-blower"/></svg></td><td class="mono">87101-0F010</td><td>Blower motor</td><td class="num">1</td><td>LE 1.8L</td><td class="num">4</td><td class="num rv" data-region="us">$143.20</td><td class="num rv" data-region="eu" style="display:none">€131,60</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="zone" data-n="4" data-role="Completeness notice"
+                   data-contents="142 parts mapped, 3 without fitment data. Honest gap, not a blank."
+                   data-invariant="Missing data is shown; never fill a gap with a guess.">
+                <div class="notice">142 parts mapped · 3 without fitment data · sources checked 2 minutes ago</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 OFFERS -->
+        <section class="screen" data-screen="compare">
+          <div class="screenhead"><span class="kicker">04</span><h1>Offers</h1><span class="note">Landed cost, then distance</span></div>
+          <div class="zone" data-n="1" data-role="Part identity"
+               data-contents="OEM number, name, brand, fit note, and the part thumbnail."
+               data-invariant="Offers are cross-references of one OEM number, not loose matches.">
+            <div class="card"><h3><svg class="thumb"><use href="#i-brake"/></svg> 04465-02220 · Brake pad set, front</h3>
+              <span class="smallcap">Toyota Genuine · fits 2019 Corolla LE 1.8L</span>
+            </div>
+          </div>
+          <div class="zone" data-n="2" data-role="Sort"
+               data-contents="Landed cost selected, Distance, Price."
+               data-invariant="Default rank is landed cost; distance is a filter, not the rank.">
+            <div class="tabbar" style="margin-top:12px"><span class="tab on">Landed cost</span><span class="tab">Distance</span><span class="tab">Price</span></div>
+          </div>
+          <div class="zone" data-n="3" data-role="Offer table with service lockups"
+               data-contents="Seller with source mark, price, shipping, distance, landed total, link. Five rows, region-specific."
+               data-invariant="Every row is a real listing with a link — no prices invented by the mock.">
+            <table class="offers">
+              <thead><tr><th>Seller</th><th class="num">Price</th><th class="num">Ship</th><th class="num">Distance</th><th class="num">Landed</th><th>Link</th></tr></thead>
+              <tbody class="rv" data-region="us">
+                <tr><td><span class="seller"><span class="mark ebay">e</span>eBay · partsource_direct</span></td><td class="num">$38.40</td><td class="num">$0.00</td><td class="num">—</td><td class="num">$38.40</td><td><span class="pill">View</span></td></tr>
+                <tr class="best"><td><span class="seller"><span class="mark shop">S</span>Shop · Northside Auto</span></td><td class="num">$44.00</td><td class="num">$0.00</td><td class="num">1.1 mi</td><td class="num">$44.00</td><td><span class="pill">View</span></td></tr>
+                <tr><td><span class="seller"><span class="mark ebay">e</span>eBay · axleworks</span></td><td class="num">$35.10</td><td class="num">$6.95</td><td class="num">—</td><td class="num">$42.05</td><td><span class="pill">View</span></td></tr>
+                <tr><td><span class="seller"><span class="mark apify">A</span>Market · local listing</span></td><td class="num">$32.00</td><td class="num">pickup</td><td class="num">2.0 mi</td><td class="num">$32.00</td><td><span class="pill">View</span></td></tr>
+                <tr><td><span class="seller"><span class="mark dealer">D</span>Dealer · parts counter</span></td><td class="num">$89.70</td><td class="num">$0.00</td><td class="num">2.9 mi</td><td class="num">$89.70</td><td><span class="pill">View</span></td></tr>
+              </tbody>
+              <tbody class="rv" data-region="eu" style="display:none">
+                <tr><td><span class="seller"><span class="mark ebay">e</span>eBay DE · autoteile_24</span></td><td class="num">€35,30</td><td class="num">€0,00</td><td class="num">—</td><td class="num">€35,30</td><td><span class="pill">View</span></td></tr>
+                <tr class="best"><td><span class="seller"><span class="mark shop">S</span>Werkstatt · Autohaus Nord</span></td><td class="num">€40,50</td><td class="num">€0,00</td><td class="num">1,8 km</td><td class="num">€40,50</td><td><span class="pill">View</span></td></tr>
+                <tr><td><span class="seller"><span class="mark ebay">e</span>eBay DE · axleworks</span></td><td class="num">€32,20</td><td class="num">€6,40</td><td class="num">—</td><td class="num">€38,60</td><td><span class="pill">View</span></td></tr>
+                <tr><td><span class="seller"><span class="mark apify">A</span>Kleinanzeigen · local</span></td><td class="num">€29,00</td><td class="num">pickup</td><td class="num">3,2 km</td><td class="num">€29,00</td><td><span class="pill">View</span></td></tr>
+                <tr><td><span class="seller"><span class="mark dealer">D</span>Vertragswerkstatt</span></td><td class="num">€82,40</td><td class="num">€0,00</td><td class="num">4,6 km</td><td class="num">€82,40</td><td><span class="pill">View</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="zone" data-n="4" data-role="Map visual"
+               data-contents="Street grid with three seller pins, shop pins and a scale bar."
+               data-invariant="Distance is local to the region; the same part number appears in both.">
+            <div class="map">
+              <svg viewBox="0 0 520 120">
+                <rect width="520" height="120" fill="#f7f8f5"/>
+                <path d="M0 28h520M0 66h520M0 98h520M62 0v120M176 0v120M300 0v120M418 0v120" stroke="#e2e3de" stroke-width="1"/>
+                <path d="M0 82h520" stroke="#dfe5dc" stroke-width="7"/>
+                <path d="M176 0v120" stroke="#dfe5dc" stroke-width="5"/>
+                <circle class="mappin alt" cx="176" cy="28" r="5"/><circle class="mappin" cx="300" cy="66" r="6"/><circle class="mappin alt" cx="418" cy="98" r="5"/>
+              </svg>
+              <div class="maplabels rv" data-region="us"><span>scale 1 mi</span><span>1.1 mi</span><span>2.0 mi</span><span>2.9 mi</span></div>
+              <div class="maplabels rv" data-region="eu" style="display:none"><span>scale 3 km</span><span>1,8 km</span><span>3,2 km</span><span>4,6 km</span></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" data-goto="basket">Add to list</button>
+            <button class="quiet">Back to parts</button>
+            <span class="smallcap rv" data-region="us">Affiliate available · search credits elsewhere</span>
+            <span class="smallcap rv" data-region="eu" style="display:none">VAT shown · GPSR seller check · search credits</span>
+          </div>
+        </section>
+
+        <!-- 05 LIST -->
+        <section class="screen" data-screen="basket">
+          <div class="screenhead"><span class="kicker">05</span><h1>List</h1><span class="note">Whole car, lowest landed cost</span></div>
+          <div class="zone" data-n="1" data-role="Total"
+               data-contents="One landed-cost number for the full fitment list, in the active region currency."
+               data-invariant="The total is the product — a sum of verified offers, not an estimate.">
+            <div class="total">
+              <div class="bignum rv" data-region="us">$1,284.60</div>
+              <div class="bignum rv" data-region="eu" style="display:none">€1.182,60</div>
+              <div class="meta">142 parts · lowest landed cost · <span class="rv" data-region="us">US</span><span class="rv" data-region="eu" style="display:none">EU</span></div>
+            </div>
+          </div>
+          <div class="zone" data-n="2" data-role="Comparison bars"
+               data-contents="Dealer quote versus this list as two bars and three numbers."
+               data-invariant="Comparison uses the same part list on both sides.">
+            <div class="bars">
+              <div class="barrow"><span>Dealer quote</span><div class="bartrack"><div class="barfill dim"></div></div>
+                <span class="num rv" data-region="us">$2,910.40</span><span class="num rv" data-region="eu" style="display:none">€2.678,00</span></div>
+              <div class="barrow"><span>This list</span><div class="bartrack"><div class="barfill"></div></div>
+                <span class="num cost rv" data-region="us">$1,284.60</span><span class="num cost rv" data-region="eu" style="display:none">€1.182,60</span></div>
+              <div class="barrow"><span>Difference</span><div></div>
+                <span class="num rv" data-region="us">$1,625.80</span><span class="num rv" data-region="eu" style="display:none">€1.495,40</span></div>
+            </div>
+          </div>
+          <div class="zone" data-n="3" data-role="Close action and access model"
+               data-contents="Email the list, copy part numbers, and the region-specific way access is sold."
+               data-invariant="One user closes when they take the list and either buy through a link or buy search access.">
+            <div class="closebox"><h3><svg class="icon"><use href="#i-mail"/></svg> Email my list</h3>
+              <p class="rv" data-region="us">No account. No card. Alpha access and search credits after 3 free searches.</p>
+              <p class="rv" data-region="eu" style="display:none">No account. No card. Search credits are the product here; affiliate is partial.</p>
+              <input value="owner@example.com" aria-label="Email"><button>Send list</button>
+              <button class="quiet" style="margin-left:6px;background:transparent;color:var(--ink);border:1px solid var(--line-strong)">Copy part numbers</button>
+            </div>
+          </div>
+          <div class="zone" data-n="4" data-role="Share and sources"
+               data-contents="Share this car, price freshness, region coverage, acquisition note."
+               data-invariant="The first user is acquired by one shared list in one car forum, not by paid ads.">
+            <div class="smallcap rv" data-region="us" style="margin-top:14px">Share this car · prices checked 2 minutes ago · US and EU live · no paid acquisition</div>
+            <div class="smallcap rv" data-region="eu" style="display:none;margin-top:14px">Share this car · Preise vor 2 Minuten geprüft · US und EU live · kein bezahlter Usersupport</div>
+            <div class="svcrow">
+              <span class="svc"><span class="mark nhtsa">N</span>Decode</span>
+              <span class="svc"><span class="mark ebay">e</span>Prices</span>
+              <span class="svc"><span class="mark osm">O</span>Nearby</span>
+              <span class="rv" data-region="us"><span class="svc"><span class="mark aces">A</span>ACES / PIES</span></span>
+              <span class="rv" data-region="eu" style="display:none"><span class="svc"><span class="mark tecdoc">T</span>TecDoc</span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="inspector" aria-live="polite">
+      <h3>Screen breakdown</h3>
+      <p class="hint">Click a numbered zone. Each names its role, contents, and the invariant it must hold.</p>
+      <div id="ins-body"><div class="ins-empty">No zone selected. Zones are marked with a dashed outline and a number.</div></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var order=['pitch','vehicle','parts','compare','basket'];
+  var meta=document.getElementById('meta'), url=document.getElementById('url');
+  var regionMeta=document.getElementById('regionMeta'), body=document.getElementById('ins-body');
+  var title={pitch:'Pitch',vehicle:'Vehicle',parts:'Parts',compare:'Offers',basket:'List'};
+  var screen='pitch', region='us';
+
+  function show(id){
+    screen=id;
+    document.querySelectorAll('.screen').forEach(function(s){s.dataset.active=String(s.dataset.screen===id)});
+    document.querySelectorAll('.nav-item').forEach(function(n){n.setAttribute('aria-current',String(n.dataset.screen===id))});
+    var i=order.indexOf(id)+1;
+    meta.textContent=String(i).padStart(2,'0')+' / 05';
+    url.textContent='fitment.index / '+region+' / '+id;
+    body.innerHTML='<div class="ins-empty">No zone selected on '+title[id]+'.</div>';
+    document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('active')});
+  }
+  function setRegion(r){
+    region=r;
+    document.body.classList.toggle('region-us',r==='us');
+    document.body.classList.toggle('region-eu',r==='eu');
+    document.querySelectorAll('[data-region]').forEach(function(el){el.style.display=(el.dataset.region===r)?'':'none'});
+    document.querySelectorAll('[data-region-btn]').forEach(function(b){b.classList.toggle('on',b.dataset.regionBtn===r)});
+    regionMeta.textContent = r==='us' ? 'US · USD · miles' : 'EU · EUR · km';
+    url.textContent='fitment.index / '+r+' / '+screen;
+    body.innerHTML='<div class="ins-empty">Region '+r.toUpperCase()+' — rules, sources and units switched.</div>';
+    document.querySelectorAll('.zone').forEach(function(z){z.classList.remove('active')});
+  }
+  function inspect(z){
+    document.querySelectorAll('.zone').forEach(function(x){x.classList.remove('active')});
+    z.classList.add('active');
+    body.innerHTML=
+      '<div class="ins-row"><b>ROLE</b><p>'+z.dataset.role+'</p></div>'+
+      '<div class="ins-row"><b>CONTENTS</b><p>'+z.dataset.contents+'</p></div>'+
+      '<div class="ins-row"><b>INVARIANT</b><p>'+z.dataset.invariant+'</p></div>';
+  }
+  document.querySelectorAll('.nav-item').forEach(function(n){n.addEventListener('click',function(){show(n.dataset.screen)})});
+  document.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.goto)})});
+  document.querySelectorAll('[data-region-btn]').forEach(function(b){b.addEventListener('click',function(){setRegion(b.dataset.regionBtn)})});
+  document.querySelectorAll('.zone').forEach(function(z){z.addEventListener('click',function(e){e.stopPropagation();inspect(z)})});
+  var toggle=document.getElementById('toggle');
+  toggle.addEventListener('click',function(){
+    var on=document.body.classList.toggle('inspect');
+    toggle.setAttribute('aria-pressed',String(on));
+    toggle.textContent=on?'Zones on':'Zones off';
+  });
+  document.addEventListener('keydown',function(e){
+    if(/input|textarea/i.test(e.target.tagName))return;
+    if(e.key>='1'&&e.key<='5'){show(order[Number(e.key)-1]);return}
+    if(e.key==='u'){setRegion('us');return}
+    if(e.key==='e'){setRegion('eu');return}
+    if(e.key==='i'){toggle.click()}
+  });
+  setRegion('us'); show('pitch');
+})();
+</script>
+</body>
+</html>
