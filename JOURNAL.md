@@ -42,3 +42,11 @@
 - Verified in Chrome — US Corolla shows three correct hrefs including the Toyota catalogue link; EU Golf shows only the two eBay links; console clean
 - Replaced a motorcycle brake-pad photo with a CC BY-SA 3.0 automotive pad set — all eight part photos reviewed as a montage
 - `npm test` 15/15 pass, typecheck clean, lint clean
+
+### Iteration 6 — transparency ships with the app
+
+- Added `/about` with sources, privacy, terms and all 13 photo credits; reachable from the pitch screen
+- Credits are generated from the two `CREDITS.md` files by `npm run credits:emit` — one fact, one home; the generated TS is a view
+- Parsing covers Commons URLs with parentheses; 13 of 13 credits extracted, zero skipped rows
+- Verified in Chrome — `/about` renders 17 outbound links, console clean
+- `npm test` 17/17 pass, typecheck clean, lint clean

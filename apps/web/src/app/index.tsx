@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { MODELS } from '@/data/catalog';
@@ -29,6 +29,11 @@ export default function PitchScreen() {
         <Text style={styles.buttonText}>Start with a car</Text>
       </Pressable>
 
+      <Link href="/about" asChild>
+        <Pressable style={styles.about} testID="open-about">
+          <Text style={styles.aboutText}>Sources, privacy and credits →</Text>
+        </Pressable>
+      </Link>
       <Text style={styles.foot}>
         Seller prices need API credentials — this build shows no invented prices
       </Text>
@@ -50,5 +55,7 @@ const styles = StyleSheet.create({
   rowText: { flex: 1, fontSize: 13, color: UI.ink },
   button: { backgroundColor: UI.accent, paddingVertical: 14, alignItems: 'center', borderRadius: 3 },
   buttonText: { color: UI.panel, fontSize: 14, fontWeight: '600' },
+  about: { alignSelf: 'flex-start', paddingVertical: 4 },
+  aboutText: { fontSize: 11, color: UI.accent },
   foot: { fontSize: 10, color: UI.warn },
 });

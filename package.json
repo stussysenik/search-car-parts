@@ -15,6 +15,7 @@
     "assets": "node packages/cli/src/index.js assets",
     "seed-images": "node packages/cli/src/index.js seed-images",
     "styles:emit": "node packages/cli/src/index.js styles:emit",
+    "credits:emit": "node packages/cli/src/index.js credits:emit",
     "test": "node --test tests/*.test.js"
   }
 }

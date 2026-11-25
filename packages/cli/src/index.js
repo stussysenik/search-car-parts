@@ -3,6 +3,7 @@ import path from 'node:path';
 import { search, gather, drain, stats, assetIndex, seedQueries, partCatalog,
   axes, base, eras, selection } from '../../core/src/index.js';
 import { wikimediaImages, partImages, download } from '../../core/src/adapters.js';
+import { creditsToTS } from '../../core/src/credits.js';
 import { slug } from '../../core/src/keys.js';
 
 const out = (v) => console.log(JSON.stringify(v, null, 2));
@@ -44,6 +45,17 @@ async function seedPartImages(target) {
   return { written, credits: path.join(target, 'CREDITS.md') };
 }
 
+function emitCredits(target) {
+  const read = (f) => fs.readFileSync(f, 'utf8');
+  const body = creditsToTS(
+    read('apps/web/assets/cars/CREDITS.md'),
+    read('apps/web/assets/parts/CREDITS.md'),
+  );
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, body);
+  return { file: target, entries: (body.match(/"source":/g) ?? []).length };
+}
+
 function emitStyles(target) {
   const body = '// Generated from packages/core/src/styles/eras.js — do not edit.\n'
     + 'window.FITMENT_STYLES = ' + JSON.stringify({ base, axes, eras, selection }, null, 2) + ';\n';
@@ -66,13 +78,14 @@ try {
     case 'seed-images': out(await seedImages(arg || 'docs/mocks/2026-11-25-parts-pitch/assets')); break;
     case 'part-images': out(await seedPartImages(arg || 'apps/web/assets/parts')); break;
     case 'styles:emit': out(emitStyles(arg || 'docs/mocks/2026-11-25-parts-pitch/styles.js')); break;
+    case 'credits:emit': out(emitCredits(arg || 'apps/web/src/data/credits.ts')); break;
     case 'clear':
       if (arg !== '--yes') throw new Error('pass --yes to clear the cache');
       (await import('../../core/src/cache.js')).clear();
       out({ cleared: true });
       break;
     default:
-      console.log('commands: search <json> | gather <json> | drain | stats | assets | seed-images [dir] | part-images [dir] | styles:emit [file] | clear --yes');
+      console.log('commands: search <json> | gather <json> | drain | stats | assets | seed-images [dir] | part-images [dir] | styles:emit [file] | credits:emit [file] | clear --yes');
   }
 } catch (e) {
   console.error(e.message);
