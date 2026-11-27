@@ -65,3 +65,4 @@
 - Replaced the default Expo icon, splash mark, favicon and Android adaptive layers with an original FI monogram in the app's paper and green palette
 - Splash and Android background colours changed from Expo blue to the app's paper tone
 - Verified — icon inspected visually, `expo doctor` 20/20 pass, static rebuild clean, all seven HTTP paths return 200
+2026-11-27 — desktop sync: local work pushed to remote; tip verified against remote ref
